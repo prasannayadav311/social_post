@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Social Media Automation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-rocket"></i> SocialAuto
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/dashboard" class="active">Dashboard</a></li>
+                <li><a href="/schedule">Update Post</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1><i class="fas fa-chart-line"></i> Dashboard</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-file-alt"></i>
+                <div>
+                    <h3 id="total-posts">0</h3>
+                    <p>Total Posts</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <div>
+                    <h3 id="published-posts">0</h3>
+                    <p>Published</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-hourglass-start"></i>
+                <div>
+                    <h3 id="scheduled-posts">0</h3>
+                    <p>Scheduled</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-file"></i>
+                <div>
+                    <h3 id="draft-posts">0</h3>
+                    <p>Drafts</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <select id="status-filter" onchange="filterPosts()">
+                <option value="">📊 All Status</option>
+                <option value="draft">📝 Draft</option>
+                <option value="scheduled">⏰ Scheduled</option>
+                <option value="published">✅ Published</option>
+                <option value="failed">❌ Failed</option>
+            </select>
+            <select id="platform-filter" onchange="filterPosts()">
+                <option value="">🌐 All Platforms</option>
+                <option value="twitter"><img src="/static/images/twitter-logo.svg" alt="Twitter" style="width:20px; height:20px; vertical-align:middle;"> Twitter</option>
+                <option value="facebook"><img src="/static/images/facebook-logo.svg" alt="Facebook" style="width:20px; height:20px; vertical-align:middle;"> Facebook</option>
+                <option value="instagram"><img src="/static/images/instagram-logo.svg" alt="Instagram" style="width:20px; height:20px; vertical-align:middle;"> Instagram</option>
+                <option value="linkedin"><img src="/static/images/linkedin-logo.svg" alt="LinkedIn" style="width:20px; height:20px; vertical-align:middle;"> LinkedIn</option>
+                <option value="whatsapp"><img src="/static/images/whatsapp-logo.svg" alt="WhatsApp" style="width:20px; height:20px; vertical-align:middle;"> WhatsApp</option>
+            </select>
+            <button onclick="loadPosts()" class="btn btn-secondary">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+        </div>
+
+        <div class="posts-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>📝 Title</th>
+                        <th>🌐 Platform</th>
+                        <th>📊 Status</th>
+                        <th>⏱️ Scheduled Time</th>
+                        <th>⚙️ Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="posts-tbody">
+                    <tr><td colspan="5" class="text-center">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2><i class="fas fa-edit"></i> Edit Post</h2>
+            <form id="editForm" onsubmit="updatePost(event)">
+                <input type="hidden" id="edit-post-id">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="edit-title" required>
+                </div>
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea id="edit-content" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Platform</label>
+                    <select id="edit-platform" required>
+                        <option value="">Select Platform</option>
+                        <option value="twitter">Twitter</option>
+                        <option value="facebook">Facebook</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="linkedin">LinkedIn</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Scheduled Time</label>
+                    <input type="datetime-local" id="edit-scheduled-time">
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Update Post
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Social Media Automation. Built for Hackathon.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

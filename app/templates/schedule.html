@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Post - Social Media Automation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-rocket"></i> SocialAuto
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/schedule" class="active">Update Post</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="form-section">
+            <h1><i class="fas fa-feather"></i> Create & Schedule Your Post</h1>
+            
+            <form id="scheduleForm" onsubmit="createPost(event)" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="title"><i class="fas fa-heading"></i> Post Title</label>
+                    <input type="text" id="title" placeholder="Enter a catchy post title..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="content"><i class="fas fa-pen"></i> Post Content</label>
+                    <textarea id="content" placeholder="Write your post content here..." rows="6" required></textarea>
+                    <small>Character count: <span id="char-count">0</span>/280</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="hashtags"><i class="fas fa-hashtag"></i> Hashtags</label>
+                    <input type="text" id="hashtags" placeholder="#Marketing, #SocialMedia, #Automation">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="platform"><i class="fas fa-globe"></i> Platform</label>
+                        <select id="platform" required>
+                            <option value="">Select Platform</option>
+                            <option value="twitter"><img src="/static/images/twitter-logo.svg" alt="Twitter" style="width:20px; height:20px; vertical-align:middle;"> Twitter</option>
+                            <option value="facebook"><img src="/static/images/facebook-logo.svg" alt="Facebook" style="width:20px; height:20px; vertical-align:middle;"> Facebook</option>
+                            <option value="instagram"><img src="/static/images/instagram-logo.svg" alt="Instagram" style="width:20px; height:20px; vertical-align:middle;"> Instagram</option>
+                            <option value="linkedin"><img src="/static/images/linkedin-logo.svg" alt="LinkedIn" style="width:20px; height:20px; vertical-align:middle;"> LinkedIn</option>
+                            <option value="whatsapp"><img src="/static/images/whatsapp-logo.svg" alt="WhatsApp" style="width:20px; height:20px; vertical-align:middle;"> WhatsApp</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scheduled-time"><i class="fas fa-calendar-alt"></i> Schedule Time</label>
+                        <input type="datetime-local" id="scheduled-time" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="media-file"><i class="fas fa-image"></i> Upload Photo (Optional)</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="media-file" accept="image/*" onchange="previewMedia(event)">
+                        <div class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span id="file-name">Click to upload or drag and drop</span>
+                            <small>PNG, JPG, GIF up to 50MB</small>
+                        </div>
+                        <div id="media-preview" style="display: none; margin-top: 1rem;">
+                            <img id="preview-image" src="" alt="Preview" style="max-width: 100%; max-height: 300px; border-radius: 8px;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="voice-file"><i class="fas fa-microphone"></i> Upload Voice Message (Optional)</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="voice-file" accept="audio/*" onchange="previewVoice(event)">
+                        <div class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span id="voice-file-name">Click to upload or drag and drop</span>
+                            <small>MP3, WAV, OGG, M4A up to 50MB</small>
+                        </div>
+                        <div id="voice-preview" style="display: none; margin-top: 1rem;">
+                            <audio id="preview-audio" controls style="width: 100%; max-height: 50px; border-radius: 8px;"></audio>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i> Schedule Post
+                    </button>
+                    <button type="reset" class="btn btn-secondary" onclick="clearMediaPreview()">
+                        <i class="fas fa-times"></i> Clear
+                    </button>
+                </div>
+
+                <div id="successMessage" class="success-message" style="display: none;">
+                    <i class="fas fa-check-circle"></i> <span></span>
+                </div>
+                <div id="errorMessage" class="error-message" style="display: none;">
+                    <i class="fas fa-exclamation-circle"></i> <span></span>
+                </div>
+            </form>
+
+            <div class="preview-section">
+                <h3><i class="fas fa-eye"></i> Preview</h3>
+                <div class="preview-card">
+                    <div class="preview-platform" id="preview-platform">Platform</div>
+                    <div id="preview-media-container" style="display: none; margin-bottom: 1rem;">
+                        <img id="preview-media-img" src="" alt="Media" style="max-width: 100%; max-height: 250px; border-radius: 8px;">
+                    </div>
+                    <h4 id="preview-title">Your post title will appear here</h4>
+                    <p id="preview-content">Your post content will appear here...</p>
+                    <small id="preview-hashtags"></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Social Media Automation. Built for Hackathon.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/schedule.js') }}"></script>
+</body>
+</html>
